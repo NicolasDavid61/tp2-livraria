@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Livraria - Livros e Autores</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Livraria</h1>
+    <p>Cadastro de livros e autores</p>
+  </header>
+
+  <main>
+    <div id="alerta" class="alerta" role="alert" hidden></div>
+
+    <section class="card">
+      <h2 id="titulo-form">Novo livro</h2>
+      <form id="form-livro" novalidate>
+        <input type="hidden" id="livro-id">
+
+        <label for="titulo">Título *</label>
+        <input type="text" id="titulo" maxlength="200">
+        <span class="erro" id="erro-titulo"></span>
+
+        <label for="ano">Ano de publicação *</label>
+        <input type="number" id="ano">
+        <span class="erro" id="erro-anoPublicacao"></span>
+
+        <label for="autor">Autor *</label>
+        <select id="autor">
+          <option value="">Selecione um autor</option>
+        </select>
+        <span class="erro" id="erro-autorId"></span>
+
+        <div class="acoes">
+          <button type="submit" id="btn-salvar">Salvar</button>
+          <button type="button" id="btn-cancelar" class="secundario" hidden>Cancelar edição</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Livros cadastrados</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Título</th>
+            <th>Ano</th>
+            <th>Autor</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody id="tabela-livros">
+          <tr><td colspan="5" class="vazio">Carregando...</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Autores</h2>
+      <form id="form-autor" class="linha" novalidate>
+        <input type="text" id="nome-autor" placeholder="Nome do novo autor" maxlength="120">
+        <button type="submit">Adicionar autor</button>
+      </form>
+      <span class="erro" id="erro-nome"></span>
+      <ul id="lista-autores"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
